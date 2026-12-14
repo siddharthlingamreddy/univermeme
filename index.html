@@ -1,36 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VIT.EXE — VIT Vellore Student Meme Hub</title>
+  <title>VIT.EXE — VIT Vellore Student Meme Universe</title>
   <meta
     name="description"
-    content="3D interactive VIT Vellore meme hub inspired by VITals: FFCS chaos, VTOP crashes, SJT elevator queues, Red Tag Anna lore, 75% attendance calculator, and instant shareable meme cards."
+    content="Interactive 3D VIT Vellore meme universe: FFCS chaos, VTOP crashes, SJT elevator queues, Red Tag Anna lore, 75% attendance survival calculator, and instant shareable meme cards."
   />
   <meta property="og:title" content="VIT.EXE — VIT Vellore Memes in 3D" />
   <meta
     property="og:description"
-    content="Every FFCS tragedy, VTOP crash, PRP-to-SJT sprint, and Hostel Mess legend in one multi-color 3D student hub."
+    content="Every FFCS tragedy, VTOP crash, PRP-to-SJT sprint, and Hostel Mess legend in one interactive 3D student universe."
   />
   <meta property="og:type" content="website" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Real-time 3D Tactile Multi-Color Background -->
+  <!-- Custom Desktop Cursor Halo (accessible, non-blocking) -->
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+
+  <!-- Real-time 3D WebGL Background + Atmospheric Lighting -->
   <canvas id="bg-3d" aria-hidden="true"></canvas>
-  <div class="bg-soft-wash" aria-hidden="true"></div>
+  <div class="ambient-spotlight" id="ambient-spotlight" aria-hidden="true"></div>
+  <div class="bg-grid-overlay" aria-hidden="true"></div>
 
   <div class="site-shell">
-    <!-- Live Campus Ticker -->
-    <div class="ticker-wrap" aria-label="VIT Vellore live campus status">
+    <!-- Campus Lore Ticker -->
+    <div class="ticker-wrap" aria-label="VIT Vellore campus lore ticker">
       <div class="ticker-track">
         <span class="ticker-item"><strong>VTOP SERVER:</strong> BARELY BREATHING</span>
         <span class="ticker-item"><strong>SJT LIFT WAIT:</strong> <span class="warn">14 MINS</span></span>
@@ -48,11 +53,12 @@
       </div>
     </div>
 
-    <!-- Sticky Navbar -->
-    <header class="navbar">
+    <!-- Sticky Glass Navbar -->
+    <header class="navbar" id="navbar">
+      <div class="nav-progress" id="nav-progress" aria-hidden="true"></div>
       <div class="container nav-inner">
-        <a href="#top" class="brand">
-          <div class="brand-cube">V3</div>
+        <a href="#top" class="brand magnetic" data-magnetic="0.18">
+          <div class="brand-cube" aria-hidden="true">V3</div>
           <div class="brand-text">
             <span class="brand-title">VIT.EXE</span>
             <span class="brand-sub">Vellore Lore &bull; 3D Hub</span>
@@ -60,30 +66,65 @@
         </a>
 
         <nav class="nav-links" aria-label="Primary Navigation">
-          <a href="#memes">Meme Vault</a>
-          <a href="#studio">Meme Maker</a>
-          <a href="#bunk-calc">75% Survival</a>
-          <a href="#reach">Share &amp; Reach</a>
+          <a href="#featured-deck" class="nav-link" data-section="featured-deck">3D Deck</a>
+          <a href="#reach" class="nav-link" data-section="reach">Squad Reach</a>
+          <a href="#memes" class="nav-link" data-section="memes">Meme Vault</a>
+          <a href="#studio" class="nav-link" data-section="studio">Meme Studio</a>
+          <a href="#bunk-calc" class="nav-link" data-section="bunk-calc">75% Survival</a>
         </nav>
 
         <div class="nav-actions">
-          <button class="btn btn-sm" id="theme-toggle-btn" type="button" title="Toggle Dark Mode">🌙 Dark</button>
-          <button class="btn btn-sm" id="open-submit-btn" type="button">+ Submit Meme</button>
-          <a class="btn btn-primary btn-sm" id="nav-ig-btn" href="#reach">Share Page</a>
+          <button class="btn btn-ghost btn-sm" id="theme-toggle-btn" type="button" title="Toggle Surface Mode">
+            <span aria-hidden="true">☀️</span> Light
+          </button>
+          <button class="btn btn-sm magnetic" id="open-submit-btn" type="button" data-magnetic="0.2">+ Submit Meme</button>
+          <a class="btn btn-primary btn-sm magnetic" id="nav-ig-btn" href="#reach" data-magnetic="0.2">Share Page</a>
+          <button
+            class="mobile-menu-btn"
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <span></span>
+            <span></span>
+          </button>
         </div>
       </div>
     </header>
 
+    <!-- Mobile Slide Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <div class="mobile-drawer-inner">
+        <div class="mobile-drawer-head">
+          <span class="section-kicker">// NAVIGATION</span>
+          <button class="btn btn-sm btn-ghost" id="close-mobile-menu-btn" type="button">Close</button>
+        </div>
+        <nav class="mobile-nav-list" aria-label="Mobile Navigation">
+          <a href="#top" class="mobile-nav-link">01 &bull; Hero Stage</a>
+          <a href="#featured-deck" class="mobile-nav-link">02 &bull; 3D Meme Deck</a>
+          <a href="#reach" class="mobile-nav-link">03 &bull; Share &amp; Reach</a>
+          <a href="#memes" class="mobile-nav-link">04 &bull; Meme Vault</a>
+          <a href="#studio" class="mobile-nav-link">05 &bull; Meme Studio</a>
+          <a href="#bunk-calc" class="mobile-nav-link">06 &bull; 75% Survival</a>
+        </nav>
+        <div class="mobile-drawer-actions">
+          <button class="btn btn-primary" id="mobile-submit-btn" type="button">+ Drop Your Own Meme</button>
+        </div>
+      </div>
+    </div>
+
     <main id="top">
-      <!-- Hero Section -->
-      <section class="hero">
+      <!-- CHAPTER 1: Hero Section -->
+      <section class="hero" id="hero-section">
         <div class="container">
-          <!-- VITals-inspired Live Campus Snapshot Strip -->
-          <div class="vitals-strip" aria-label="Campus status snapshot">
+          <!-- Campus Lore Snapshot Strip -->
+          <div class="vitals-strip" aria-label="Campus lore status snapshot">
             <div class="vitals-chip chip-teal">
               <div class="vitals-chip-top">
                 <span>NEXT CLASS</span>
-                <span class="vitals-badge badge-blue">IN 8 MINS</span>
+                <span class="vitals-badge badge-lime">IN 8 MINS</span>
               </div>
               <div class="vitals-chip-val">PRP 304 &rarr; SJT 712 Sprint</div>
             </div>
@@ -94,10 +135,10 @@
               </div>
               <div class="vitals-chip-val">Need 1 Medical OD ASAP</div>
             </div>
-            <div class="vitals-chip chip-green">
+            <div class="vitals-chip chip-purple">
               <div class="vitals-chip-top">
                 <span>MESS FORECAST</span>
-                <span class="vitals-badge badge-green">SPECIAL</span>
+                <span class="vitals-badge badge-purple">SPECIAL</span>
               </div>
               <div class="vitals-chip-val">Sunday Biryani Queue: 25m</div>
             </div>
@@ -111,14 +152,20 @@
           </div>
 
           <div class="hero-grid">
-            <div>
+            <div class="hero-content">
               <div class="hero-badge">
-                <span class="pulse-dot"></span>
+                <span class="pulse-dot" aria-hidden="true"></span>
                 <span>BUILT FOR VIT VELLORE STUDENTS &bull; REAL CAMPUS LORE</span>
               </div>
-              <h1>
-                Every <span class="multi-color-word">VIT Vellore</span> Struggle, Served Fresh in 3D.
+
+              <div class="hero-exe-wordmark" id="hero-exe-title" aria-label="VIT.EXE">
+                VIT.EXE
+              </div>
+
+              <h1 class="hero-headline" id="hero-headline">
+                Every <span class="accent-lime">VIT Vellore</span> Struggle, Served Fresh in <span class="accent-purple">3D.</span>
               </h1>
+
               <p class="hero-desc">
                 From 12:00 AM FFCS heartbreak and PRP-to-SJT 10-minute sprints to Red Tag Anna jumpscares
                 and 74.6% attendance math. Browse, create, download meme cards, and drop them straight
@@ -126,9 +173,16 @@
               </p>
 
               <div class="hero-cta-row">
-                <a href="#memes" class="btn btn-primary">Explore Meme Vault &darr;</a>
-                <a href="#studio" class="btn btn-warm">Make &amp; Download Meme</a>
-                <button class="btn" id="hero-share-site-btn" type="button">Share to Group Chat</button>
+                <a href="#memes" class="btn btn-primary magnetic" data-magnetic="0.28">
+                  <span>Explore Meme Vault</span>
+                  <span aria-hidden="true">&darr;</span>
+                </a>
+                <a href="#studio" class="btn btn-purple magnetic" data-magnetic="0.26">
+                  <span>Make &amp; Download Meme</span>
+                </a>
+                <button class="btn magnetic" id="hero-share-site-btn" type="button" data-magnetic="0.22">
+                  Share to Group Chat
+                </button>
               </div>
 
               <div class="hero-stats">
@@ -147,42 +201,62 @@
               </div>
             </div>
 
-            <!-- 3D Interactive Flip & Tilt Featured Meme Deck -->
-            <div class="hero-stage">
-              <div class="featured-3d-card" id="featured-3d-card" title="Move mouse to tilt in 3D, click to flip for VIT lore">
-                <div class="card-face card-face-front" id="featured-front"></div>
-                <div class="card-face card-face-back" id="featured-back"></div>
+            <!-- CHAPTER 2: 3D Interactive Stacked & Flippable Meme Deck -->
+            <div class="hero-stage" id="featured-deck">
+              <div class="stage-label-bar">
+                <span class="stage-kicker">// INTERACTIVE 3D DECK</span>
+                <span class="stage-hint">Hover to tilt &bull; Click to flip &bull; Swipe</span>
               </div>
+
+              <div class="deck-stack" id="deck-stack">
+                <div class="deck-ghost-card ghost-2" aria-hidden="true"></div>
+                <div class="deck-ghost-card ghost-1" aria-hidden="true"></div>
+
+                <div
+                  class="featured-3d-card"
+                  id="featured-3d-card"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Featured 3D VIT meme card. Click or press Enter to flip for campus lore."
+                >
+                  <div class="card-face card-face-front" id="featured-front"></div>
+                  <div class="card-face card-face-back" id="featured-back"></div>
+                </div>
+              </div>
+
               <div class="stage-controls">
-                <button class="btn btn-sm" id="prev-featured-btn" type="button">&larr; Prev</button>
+                <button class="btn btn-sm magnetic" id="prev-featured-btn" type="button" data-magnetic="0.22">&larr; Prev</button>
                 <span id="featured-counter">1 / 12 &bull; Click card to flip 3D</span>
-                <button class="btn btn-sm" id="next-featured-btn" type="button">Next &rarr;</button>
+                <button class="btn btn-sm magnetic" id="next-featured-btn" type="button" data-magnetic="0.22">Next &rarr;</button>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Student Reach Strip -->
-      <section class="container" id="reach">
-        <div class="reach-strip">
-          <div class="reach-copy">
-            <h2>Send this to your VITian squad &amp; grow the meme page</h2>
-            <p>
-              Every downloaded meme card carries <strong id="config-handle-text">@vitvellore.exe</strong> so
-              freshers and seniors across hostels find the site.
-            </p>
-          </div>
-          <div class="reach-buttons">
-            <a class="btn btn-warm" id="reach-ig-link" target="_blank" rel="noopener noreferrer" href="#">Instagram Page</a>
-            <a class="btn btn-green" id="reach-wa-link" target="_blank" rel="noopener noreferrer" href="#">WhatsApp Channel</a>
-            <a class="btn btn-primary" id="reach-tg-link" target="_blank" rel="noopener noreferrer" href="#">Telegram Drop</a>
-            <button class="btn" id="copy-link-btn" type="button">Copy Site Link</button>
+      <!-- CHAPTER 3: Student Reach & Sharing Strip -->
+      <section class="section reach-section" id="reach">
+        <div class="container">
+          <div class="reach-strip">
+            <div class="reach-copy">
+              <div class="section-kicker">// SPREAD THE LORE</div>
+              <h2>Send this to your VITian squad &amp; grow the meme page</h2>
+              <p>
+                Every downloaded meme card carries <strong id="config-handle-text">@vitvellore.exe</strong> so
+                freshers and seniors across hostels find the site.
+              </p>
+            </div>
+            <div class="reach-buttons">
+              <a class="btn btn-purple magnetic" id="reach-ig-link" target="_blank" rel="noopener noreferrer" href="#" data-magnetic="0.2">Instagram Page</a>
+              <a class="btn btn-primary magnetic" id="reach-wa-link" target="_blank" rel="noopener noreferrer" href="#" data-magnetic="0.2">WhatsApp Channel</a>
+              <a class="btn magnetic" id="reach-tg-link" target="_blank" rel="noopener noreferrer" href="#" data-magnetic="0.2">Telegram Drop</a>
+              <button class="btn magnetic" id="copy-link-btn" type="button" data-magnetic="0.2">Copy Site Link</button>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Main 3D Meme Vault -->
+      <!-- CHAPTER 4: Main 3D Meme Vault -->
       <section class="section" id="memes">
         <div class="container">
           <div class="section-head">
@@ -190,7 +264,10 @@
               <div class="section-kicker">// THE ARCHIVE</div>
               <h2 class="section-title">VIT Vellore Meme Vault</h2>
             </div>
-            <button class="btn btn-primary btn-sm" id="open-submit-btn-2" type="button">+ Drop Your Own Meme</button>
+            <div class="section-head-right">
+              <span class="vault-count" id="vault-count">12 memes</span>
+              <button class="btn btn-primary btn-sm magnetic" id="open-submit-btn-2" type="button" data-magnetic="0.2">+ Drop Your Own Meme</button>
+            </div>
           </div>
 
           <div class="feed-toolbar">
@@ -223,40 +300,60 @@
         </div>
       </section>
 
-      <!-- Meme Generator Studio + 75% Attendance Survival Calculator -->
+      <!-- CHAPTER 5: VIT Meme Creation Studio -->
       <section class="section" id="studio">
         <div class="container">
           <div class="section-head">
             <div>
-              <div class="section-kicker">// STUDENT TOOLS</div>
-              <h2 class="section-title">Create Shareable Memes &amp; Check 75% Survival</h2>
+              <div class="section-kicker">// MEME CREATION STUDIO</div>
+              <h2 class="section-title">Build &amp; Export Instant VIT Meme Cards</h2>
             </div>
           </div>
 
-          <div class="tools-grid">
-            <!-- Custom VIT Meme Card Maker -->
-            <div class="panel-card">
-              <h3 style="margin-top:0; font-family:var(--font-display);">VIT Meme Studio (Instant PNG Export)</h3>
-              <p style="color:var(--text-muted); font-size:0.88rem; margin-top:-0.3rem; margin-bottom:1.1rem;">
-                Create a meme in 10 seconds, download it with our page tag, and post it on Instagram Stories or Hostel groups.
-              </p>
+          <div class="panel-card studio-panel">
+            <div class="studio-layout">
+              <div class="form-stack">
+                <div class="studio-header">
+                  <h3>VIT Meme Studio (Instant PNG Export)</h3>
+                  <p>
+                    Create a meme in 10 seconds, download it with our page watermark, or drop it straight into the Vault.
+                  </p>
+                </div>
 
-              <div class="studio-layout">
-                <div class="form-stack">
-                  <div class="field">
-                    <label for="studio-template">Card Color Theme</label>
-                    <select id="studio-template" class="select">
-                      <option value="vtop">VTOP Cobalt Blue</option>
-                      <option value="redtag">Red Tag Crimson</option>
-                      <option value="heat">Vellore Sun Amber &amp; Orange</option>
-                      <option value="safe">Hostel Mess Emerald Green</option>
-                      <option value="sjt">SJT Teal &amp; Ocean</option>
-                    </select>
+                <div class="field">
+                  <label for="studio-template">Card Color Theme</label>
+                  <div class="theme-swatches" id="studio-swatches" role="group" aria-label="Card color theme presets">
+                    <button type="button" class="swatch-btn active" data-theme-val="vtop">
+                      <span class="swatch-dot" style="background:linear-gradient(135deg,#1d4ed8,#0284c7)"></span>VTOP
+                    </button>
+                    <button type="button" class="swatch-btn" data-theme-val="redtag">
+                      <span class="swatch-dot" style="background:linear-gradient(135deg,#991b1b,#e11d48)"></span>Red Tag
+                    </button>
+                    <button type="button" class="swatch-btn" data-theme-val="heat">
+                      <span class="swatch-dot" style="background:linear-gradient(135deg,#d97706,#ea580c)"></span>Heat
+                    </button>
+                    <button type="button" class="swatch-btn" data-theme-val="safe">
+                      <span class="swatch-dot" style="background:linear-gradient(135deg,#047857,#0d9488)"></span>Mess
+                    </button>
+                    <button type="button" class="swatch-btn" data-theme-val="sjt">
+                      <span class="swatch-dot" style="background:linear-gradient(135deg,#0369a1,#14b8a6)"></span>SJT
+                    </button>
                   </div>
-                  <div class="field">
-                    <label for="studio-top">Top Caption</label>
-                    <input id="studio-top" class="input" type="text" value="ME CHECKING VTOP ATTENDANCE" maxlength="70" />
-                  </div>
+                  <select id="studio-template" class="select sr-only-select" aria-label="Card Color Theme">
+                    <option value="vtop">VTOP Cobalt Blue</option>
+                    <option value="redtag">Red Tag Crimson</option>
+                    <option value="heat">Vellore Sun Amber &amp; Orange</option>
+                    <option value="safe">Hostel Mess Emerald Green</option>
+                    <option value="sjt">SJT Teal &amp; Ocean</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="studio-top">Top Caption</label>
+                  <input id="studio-top" class="input" type="text" value="ME CHECKING VTOP ATTENDANCE" maxlength="70" />
+                </div>
+
+                <div class="studio-two-col">
                   <div class="field">
                     <label for="studio-emoji">Center Emoji / Reaction</label>
                     <input id="studio-emoji" class="input" type="text" value="😭📉" maxlength="10" />
@@ -265,63 +362,129 @@
                     <label for="studio-bottom">Bottom Punchline</label>
                     <input id="studio-bottom" class="input" type="text" value="74.4% AND FAT IS NEXT WEEK" maxlength="70" />
                   </div>
-                  <div class="field">
-                    <label for="studio-upload">Or Upload Your Own Photo (Optional)</label>
-                    <input id="studio-upload" class="input" type="file" accept="image/*" />
-                  </div>
-                  <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
-                    <button class="btn btn-primary" id="download-studio-btn" type="button">Download PNG Card</button>
-                    <button class="btn btn-green" id="publish-studio-btn" type="button">Add to Feed</button>
+                </div>
+
+                <div class="field">
+                  <label for="studio-upload">Upload Custom Photo (Optional)</label>
+                  <div class="upload-dropzone" id="studio-dropzone">
+                    <input id="studio-upload" class="upload-input-native" type="file" accept="image/*" />
+                    <div class="upload-dropzone-content">
+                      <span class="upload-icon" aria-hidden="true">⬆️</span>
+                      <div>
+                        <strong id="studio-upload-label">Drop image here or click to browse</strong>
+                        <span>PNG, JPG, WebP supported</span>
+                      </div>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-ghost upload-clear-btn" id="studio-clear-upload" hidden>
+                      Clear
+                    </button>
                   </div>
                 </div>
 
-                <div class="canvas-preview-wrap">
-                  <canvas id="studio-canvas" width="600" height="600"></canvas>
-                  <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-muted);">
-                    Auto-watermarked for student reach
-                  </span>
+                <div class="studio-btn-row">
+                  <button class="btn btn-primary magnetic" id="download-studio-btn" type="button" data-magnetic="0.22">
+                    <span class="btn-label">Download PNG Card</span>
+                  </button>
+                  <button class="btn btn-purple magnetic" id="publish-studio-btn" type="button" data-magnetic="0.22">
+                    Add to Feed
+                  </button>
                 </div>
+              </div>
+
+              <div class="canvas-preview-wrap">
+                <div class="studio-3d-stage" id="studio-3d-stage">
+                  <div class="studio-3d-frame" id="studio-3d-frame">
+                    <canvas id="studio-canvas" width="600" height="600"></canvas>
+                  </div>
+                </div>
+                <span class="studio-preview-note">
+                  Interactive 3D preview &bull; Auto-watermarked with @vitvellore.exe
+                </span>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
 
-            <!-- 75% Attendance Bunk-O-Meter -->
-            <div class="panel-card" id="bunk-calc">
-              <h3 style="margin-top:0; font-family:var(--font-display);">75% Attendance Bunk-O-Meter</h3>
-              <p style="color:var(--text-muted); font-size:0.88rem; margin-top:-0.3rem; margin-bottom:1.1rem;">
-                VITals-style margin check: see if you can sleep through tomorrow's 8 AM class or need a miracle OD.
-              </p>
+      <!-- CHAPTER 6: 75% Attendance Survival Calculator -->
+      <section class="section" id="bunk-calc">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">// SURVIVAL MATH</div>
+              <h2 class="section-title">75% Attendance Bunk-O-Meter</h2>
+            </div>
+          </div>
 
-              <div class="form-stack">
-                <div class="field">
-                  <label for="calc-attended">Classes Attended</label>
-                  <input id="calc-attended" class="input" type="number" min="0" value="24" />
+          <div class="panel-card calc-panel" id="calc-panel" data-state="safe">
+            <div class="calc-grid">
+              <div class="calc-inputs-col">
+                <p class="calc-intro">
+                  VITals-style margin check: see if you can sleep through tomorrow's 8 AM class or need an emergency Medical OD.
+                </p>
+
+                <div class="form-stack">
+                  <div class="calc-fields-row">
+                    <div class="field">
+                      <label for="calc-attended">Classes Attended</label>
+                      <input id="calc-attended" class="input" type="number" min="0" value="24" />
+                    </div>
+                    <div class="field">
+                      <label for="calc-total">Total Classes Held</label>
+                      <input id="calc-total" class="input" type="number" min="1" value="31" />
+                    </div>
+                    <div class="field">
+                      <label for="calc-target">Required % (Default = 75)</label>
+                      <input id="calc-target" class="input" type="number" min="50" max="99" value="75" />
+                    </div>
+                  </div>
                 </div>
-                <div class="field">
-                  <label for="calc-total">Total Classes Held</label>
-                  <input id="calc-total" class="input" type="number" min="1" value="31" />
+
+                <div class="meter-box">
+                  <div class="meter-bar-head">
+                    <span>Attendance Progress</span>
+                    <span id="calc-target-label">Target: 75%</span>
+                  </div>
+                  <div class="meter-bar-track">
+                    <div class="meter-bar-fill" id="calc-bar"></div>
+                  </div>
+                  <div class="meter-verdict" id="calc-verdict">
+                    Safe zone! You can bunk 1 class and stay &gt;= 75%.
+                  </div>
                 </div>
-                <div class="field">
-                  <label for="calc-target">Required % (Default VIT = 75)</label>
-                  <input id="calc-target" class="input" type="number" min="50" max="100" value="75" />
+
+                <div class="calc-actions-row">
+                  <button class="btn btn-primary magnetic" id="share-bunk-btn" type="button" data-magnetic="0.2">
+                    Share Status on WhatsApp
+                  </button>
+                  <button class="btn btn-purple magnetic" id="download-bunk-card-btn" type="button" data-magnetic="0.2">
+                    Download Status Card PNG
+                  </button>
                 </div>
               </div>
 
-              <div class="meter-box">
-                <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.85rem;">
-                  <span>Current Attendance:</span>
-                  <strong id="calc-percent">77.4%</strong>
-                </div>
-                <div class="meter-bar-track">
-                  <div class="meter-bar-fill" id="calc-bar"></div>
-                </div>
-                <div class="meter-verdict" id="calc-verdict">
-                  Safe! You can bunk 1 class and still stay above 75%.
+              <!-- Animated Circular Gauge + Bunk Allowance Card -->
+              <div class="calc-gauge-col">
+                <div class="gauge-card">
+                  <div class="gauge-wrap">
+                    <svg class="gauge-svg" viewBox="0 0 220 220" aria-hidden="true">
+                      <circle class="gauge-track" cx="110" cy="110" r="92"></circle>
+                      <circle class="gauge-fill" id="calc-ring-fill" cx="110" cy="110" r="92"></circle>
+                    </svg>
+                    <div class="gauge-center">
+                      <span class="gauge-label">CURRENT</span>
+                      <strong class="gauge-value" id="calc-percent">77.4%</strong>
+                      <span class="gauge-status-pill" id="calc-status-pill">SAFE ZONE</span>
+                    </div>
+                  </div>
+
+                  <div class="allowance-readout">
+                    <span class="allowance-kicker" id="calc-allowance-kicker">BUNK ALLOWANCE</span>
+                    <div class="allowance-number" id="calc-allowance-num">1</div>
+                    <span class="allowance-sub" id="calc-allowance-sub">classes you can skip safely</span>
+                  </div>
                 </div>
               </div>
-
-              <button class="btn btn-warm" id="share-bunk-btn" type="button" style="width:100%; margin-top:1rem;">
-                Share My Attendance Status on WhatsApp
-              </button>
             </div>
           </div>
         </div>
@@ -332,10 +495,10 @@
     <footer class="footer">
       <div class="container footer-inner">
         <div>
-          <strong style="color:var(--text); font-family:var(--font-display);">VIT.EXE</strong> &mdash;
+          <strong class="footer-brand">VIT.EXE</strong> &mdash;
           Student-made meme universe for VIT Vellore. Not affiliated with Vellore Institute of Technology.
         </div>
-        <div style="font-family:var(--font-mono); font-size:0.76rem;">
+        <div class="footer-meta">
           Share memes &bull; Tag <span id="footer-handle">@vitvellore.exe</span>
         </div>
       </div>
@@ -346,8 +509,11 @@
   <div class="modal-backdrop" id="submit-modal" role="dialog" aria-modal="true" aria-labelledby="submit-modal-title">
     <div class="modal-box">
       <div class="modal-head">
-        <h3 id="submit-modal-title">Drop a VIT Vellore Meme</h3>
-        <button class="btn btn-sm" id="close-submit-btn" type="button">Close</button>
+        <div>
+          <span class="section-kicker">// DROP TO VAULT</span>
+          <h3 id="submit-modal-title">Drop a VIT Vellore Meme</h3>
+        </div>
+        <button class="btn btn-sm btn-ghost" id="close-submit-btn" type="button">Close</button>
       </div>
       <form id="submit-meme-form" class="form-stack">
         <div class="field">
@@ -390,11 +556,28 @@
     </div>
   </div>
 
-  <!-- Toast -->
+  <!-- Vault Meme Preview Modal -->
+  <div class="modal-backdrop" id="preview-modal" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title">
+    <div class="modal-box preview-modal-box">
+      <div class="modal-head">
+        <div>
+          <span class="section-kicker" id="preview-modal-cat">// VIT LORE</span>
+          <h3 id="preview-modal-title">Meme Preview</h3>
+        </div>
+        <button class="btn btn-sm btn-ghost" id="close-preview-btn" type="button">Close</button>
+      </div>
+      <div id="preview-modal-body" class="preview-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Three.js CDN for 3D animations (with automatic offline fallback in scene3d.js) -->
+  <!-- Libraries (Three.js + GSAP + ScrollTrigger, with built-in graceful fallbacks if offline) -->
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
   <script src="memes-data.js"></script>
   <script src="scene3d.js"></script>
   <script src="app.js"></script>
